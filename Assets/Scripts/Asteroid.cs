@@ -5,6 +5,8 @@ public class Asteroid : MonoBehaviour
     private Rigidbody rb;
     private float speed;
 
+    public float health = 10;
+
     private GameObject player;
     void Start()
     {
@@ -19,6 +21,18 @@ public class Asteroid : MonoBehaviour
         Vector3 lookDir = (player.transform.position - transform.position).normalized - new Vector3(offset, offset, offset);
 
         rb.AddForce(lookDir * speed, ForceMode.Impulse);
+    }
+
+    private void Update()
+    {
+        if(health <= 0)
+        {
+            Destroy(gameObject);
+        }
+    }
+    public void Damage(float damage)
+    {
+        health -= damage * Time.deltaTime;
     }
 
     private void OnTriggerEnter(Collider other)

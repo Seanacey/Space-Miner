@@ -8,6 +8,7 @@ TagManager:
   - Border
   - Asteroid
   - Ore
+  - Ground
   layers:
   - Default
   - TransparentFX
