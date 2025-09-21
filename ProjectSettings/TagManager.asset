@@ -9,6 +9,9 @@ TagManager:
   - Asteroid
   - Ore
   - Ground
+  - EnemyAsteroid
+  - Enemy
+  - OuterBorder
   layers:
   - Default
   - TransparentFX

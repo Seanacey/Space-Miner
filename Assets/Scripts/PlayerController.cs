@@ -12,6 +12,11 @@ public class PlayerController : MonoBehaviour
     public float dashDuration = 0.1f;
     public float dashForce = 500f;
     public float damage = 3;
+    public LayerMask ignoreLayers;
+    public Mesh damage1;
+    public Mesh damage2;
+
+    public AudioSource laserSound;
 
     public int health = 7;
 
@@ -20,6 +25,7 @@ public class PlayerController : MonoBehaviour
     public LineRenderer laser;
     public float maxDistance = 100f;
     public GameObject firePoint;
+    public ParticleSystem sparks;
 
     private Vector3 dir;
     private Ray camray;
@@ -52,20 +58,48 @@ public class PlayerController : MonoBehaviour
             StartDash();
         }
 
+        if(health == 2)
+        {
+            gameObject.GetComponent<MeshFilter>().mesh = damage1;
+        }
+
+        if (health == 1)
+        {
+            gameObject.GetComponent<MeshFilter>().mesh = damage2;
+        }
+
         if (Input.GetMouseButton(0) && !gameOver)
         {
             FireLaser();
-            
+            laserSound.enabled = true;
             laser.enabled = true;
+            
         }
         else
         {
             laser.enabled = false;
+            laserSound.enabled = false;
+            sparks.gameObject.SetActive(false);
         }
 
         if(health <= 0)
         {
             gameOver = true;
+        }
+
+        if(gameOver)
+        {
+            rb.constraints = RigidbodyConstraints.None;
+        }
+
+        if(sparks != null)
+        {
+            sparks.gameObject.transform.LookAt(gameObject.transform);
+        }
+
+        if(!gameOver)
+        {
+            transform.position = new Vector3(transform.position.x, 0.5f, transform.position.z);
         }
     }
 
@@ -74,8 +108,7 @@ public class PlayerController : MonoBehaviour
         if(!collision.gameObject.CompareTag("Ground"))
         {
             health -= 1;
-        }
-        
+        }  
     }
 
 
@@ -143,22 +176,34 @@ public class PlayerController : MonoBehaviour
 
     void FireLaser()
     {
+            float radius = 1.5f;
 
             laser.SetPosition(0, firePoint.transform.position);
+            
 
-            if (Physics.Raycast(firePoint.transform.position, firePoint.transform.forward, out RaycastHit hit, maxDistance))
+            if (Physics.SphereCast(firePoint.transform.position, radius, firePoint.transform.forward, out RaycastHit hit, maxDistance, ~ignoreLayers))
             {
+                
                 laser.SetPosition(1, hit.point);
+
+                sparks.gameObject.SetActive(true);
+
                 if (hit.collider.CompareTag("Ore"))
                 {
                     hit.collider.gameObject.GetComponent<Asteroid>().Damage(damage);
-                    Debug.Log(hit.collider.gameObject.GetComponent<Asteroid>().health);
                 }
+
+                if (hit.collider.CompareTag("Enemy"))
+                {
+                    hit.collider.gameObject.GetComponent<Enemy>().Damage(damage);
+                }
+
             }
             else
             {
                 laser.SetPosition(1, firePoint.transform.position + firePoint.transform.forward * maxDistance);
             }
-        
+
+            sparks.transform.position = laser.GetPosition(1);
     }
 }
