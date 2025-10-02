@@ -15,12 +15,18 @@ public class PlayerController : MonoBehaviour
     public LayerMask ignoreLayers;
     public Mesh damage1;
     public Mesh damage2;
+    public ParticleSystem dashTrail;
 
     public AudioSource laserSound;
+    public AudioSource playerAudio;
+    public AudioClip dashSound;
+    public AudioClip damageSound;
+    public AudioClip deathSound;
 
     public int health = 7;
 
     public bool gameOver = false;
+    public bool deathSoundPlayed = false;
 
     public LineRenderer laser;
     public float maxDistance = 100f;
@@ -84,6 +90,11 @@ public class PlayerController : MonoBehaviour
 
         if(health <= 0)
         {
+            if(!deathSoundPlayed)
+            {
+                playerAudio.PlayOneShot(deathSound);
+                deathSoundPlayed = true;
+            }
             gameOver = true;
         }
 
@@ -107,8 +118,14 @@ public class PlayerController : MonoBehaviour
     {
         if(!collision.gameObject.CompareTag("Ground"))
         {
+            playerAudio.PlayOneShot(damageSound);
             health -= 1;
-        }  
+        }
+
+        if(collision.gameObject.CompareTag("BorderAsteroid"))
+        {
+            health -= 10;
+        }
     }
 
 
@@ -120,14 +137,18 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+
     void StartDash()
     {
+        playerAudio.PlayOneShot(dashSound);
+        dashTrail.gameObject.SetActive(true);
         isDashing = true;
         Invoke("StopDash", dashDuration);
     }
 
     void StopDash()
     {
+        dashTrail.gameObject.SetActive(false);
         isDashing = false;
     }
 

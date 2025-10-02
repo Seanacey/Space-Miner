@@ -6,13 +6,20 @@ public class Enemy : MonoBehaviour
 
     private Rigidbody rb;
 
-    
+    public AudioSource enemyAudio;
+    public AudioClip[] enemySounds;
+    public ParticleSystem enemyDeath;
+    public AudioClip playerImpact;
 
     public float health = 1.5f;
 
     public float speed;
 
     public float pushStrength;
+
+    public bool audioReady;
+
+    private float audioCountdown = 3;
 
     public void Start()
     {
@@ -22,8 +29,6 @@ public class Enemy : MonoBehaviour
 
         
     }
-
-
     private void FixedUpdate()
     {
 
@@ -40,8 +45,18 @@ public class Enemy : MonoBehaviour
     {
         if(health <= 0)
         {
+            Instantiate(enemyDeath, transform.position, Quaternion.identity);
             Destroy(gameObject);
         }
+
+        audioCountdown -= Time.deltaTime;
+
+        if(audioCountdown < 0)
+        {
+            audioCountdown = 3;
+            enemyAudio.PlayOneShot(enemySounds[Random.Range(0, enemySounds.Length)]);
+        }
+
     }
 
     public void Damage(float damage)
@@ -53,6 +68,7 @@ public class Enemy : MonoBehaviour
     {
         if(collision.gameObject.CompareTag("Player"))
         {
+            enemyAudio.PlayOneShot(playerImpact);
             Vector3 hitDir = (transform.position - player.transform.position).normalized;
             rb.AddForce(hitDir * pushStrength, ForceMode.Impulse);
         }

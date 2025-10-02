@@ -12,6 +12,7 @@ TagManager:
   - EnemyAsteroid
   - Enemy
   - OuterBorder
+  - BorderAsteroid
   layers:
   - Default
   - TransparentFX

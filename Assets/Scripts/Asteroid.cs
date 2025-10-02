@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Asteroid : MonoBehaviour
@@ -15,6 +16,7 @@ public class Asteroid : MonoBehaviour
     private float randomRotationy;
     private float randomRotationz;
     private float rotationValue = 20f;
+    private bool ylock = false;
     void Start()
     {
         rb = GetComponent<Rigidbody>();
@@ -34,6 +36,13 @@ public class Asteroid : MonoBehaviour
         randomRotationx = Random.Range(-rotationValue, rotationValue);
         randomRotationy = Random.Range(-rotationValue, rotationValue);
         randomRotationz = Random.Range(-rotationValue, rotationValue);
+
+        ylock = Random.value < 0.6f;
+
+        if(ylock)
+        {
+            rb.constraints |= RigidbodyConstraints.FreezePositionY;
+        }
     }
 
     private void Update()

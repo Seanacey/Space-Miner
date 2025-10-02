@@ -88,6 +88,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 68f3aa1e2b640e84aa4ff94dbd39a8e1, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7332518744009484532}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 68f3aa1e2b640e84aa4ff94dbd39a8e1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 806277576751576567}
   m_SourcePrefab: {fileID: 100100000, guid: 68f3aa1e2b640e84aa4ff94dbd39a8e1, type: 3}
 --- !u!1 &4996103412470136973 stripped
 GameObject:
@@ -155,9 +158,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31778b1a69127594d86820c196b588fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  enemyAudio: {fileID: 806277576751576567}
+  enemySounds:
+  - {fileID: 8300000, guid: 0946f0b6da937fe42b333ceb351b02a6, type: 3}
+  - {fileID: 8300000, guid: 8b54bc48c7fa8ec4bb2cf98a6a91c1b8, type: 3}
+  - {fileID: 8300000, guid: bef0ffa9d014a9a4ebf39d7d12db85a7, type: 3}
+  enemyDeath: {fileID: 2605758943794807654, guid: 4c2c17931bad8974bbf6ba2eeb7481a3, type: 3}
+  playerImpact: {fileID: 8300000, guid: 16fda385ab14d48afb14d17af8326dd2, type: 3}
   health: 3
   speed: 10
   pushStrength: 30
+  audioReady: 0
 --- !u!23 &7332518744009484532
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -203,3 +214,100 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!82 &806277576751576567
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4996103412470136973}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4

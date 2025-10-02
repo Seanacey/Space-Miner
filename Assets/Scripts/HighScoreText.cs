@@ -6,7 +6,7 @@ public class HighScoreText : MonoBehaviour
 {
     public static HighScoreText instance;
 
-    public GameObject highScoreText;
+    public RectTransform highScoreText;
 
     private GameObject player;
 
@@ -31,7 +31,7 @@ public class HighScoreText : MonoBehaviour
     {
         if (SceneManager.GetActiveScene().name == "MainGame")
         {
-            highScoreText.transform.position = new Vector3(635, 230, 0);
+            highScoreText.anchoredPosition = new Vector2(0, -198);
             player = GameObject.Find("Player");
             if(!player.GetComponent<PlayerController>().gameOver)
             {
@@ -45,7 +45,7 @@ public class HighScoreText : MonoBehaviour
 
         if (SceneManager.GetActiveScene().name == "MainMenu")
         {
-            highScoreText.transform.position = new Vector3(305, 100, 0);
+            highScoreText.anchoredPosition = new Vector2(-511, -406);
         }
     }
 }

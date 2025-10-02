@@ -22,10 +22,19 @@ public class SpawnManager : MonoBehaviour
 
         Bounds bounds = box.bounds;
 
-        float randomX = Random.Range(bounds.min.x, bounds.max.x);
-        float randomZ = Random.Range(bounds.min.z, bounds.max.z);
+        Vector3 randomPos;
+        Transform player = GameObject.FindGameObjectWithTag("Player").transform;
+        float safeRadius = 3f;
 
-        Vector3 randomPos = new Vector3(randomX, 0.5f, randomZ);
+        int attempts = 0;
+        do
+        {
+            float randomX = Random.Range(bounds.min.x, bounds.max.x);
+            float randomZ = Random.Range(bounds.min.z, bounds.max.z);
+            randomPos = new Vector3(randomX, 0.5f, randomZ);
+            attempts++;
+        }
+        while (Vector3.Distance(randomPos, player.position) < safeRadius && attempts < 10);
 
         Instantiate(asteroids[randomIndex], randomPos, asteroids[randomIndex].transform.rotation);
     }
