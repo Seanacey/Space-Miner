@@ -24,7 +24,7 @@ public class SpawnManager : MonoBehaviour
 
         Vector3 randomPos;
         Transform player = GameObject.FindGameObjectWithTag("Player").transform;
-        float safeRadius = 3f;
+        float safeRadius = 10f;
 
         int attempts = 0;
         do
